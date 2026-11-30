@@ -4,19 +4,29 @@
 
 IEEE Computer Society Student Chapter, IAM Pro CS Internship 2026, Ramaiah Institute of Technology, Bangalore.
 
-> **Status (read this first).** The data layer, benchmark, models, evaluation and explanations are implemented and the final Colab run has been completed (2026-11-11). Reported results, the code of record and known caveats are in **`Docs/PROJECT_STATUS.md`** and `reports/research_validation_20261111/`. These are computational benchmark results on sampled negatives and one fixed drug-disjoint split; **no model is claimed to be superior, nothing is clinically validated, and no inference API or web application is deployed.** Predictions are research hypotheses, not treatment advice. The equity score (NDPI) is an exploratory prioritisation aid with documented limits (section 9).
+> **Status (read this first).** A full research audit was completed on **2026-11-30** under a locked-holdout protocol. The deployed model is
+> `vdm-1.0.0`; the 361-drug holdout was written once, hashed and **evaluated exactly once** after model selection was frozen. Current status,
+> results and caveats: **`reports/final_audit_20261117/FINAL_RESEARCH_REPORT.md`**. These are computational benchmark results on sampled
+> negatives; **nothing is clinically validated**, predictions are research hypotheses and not treatment advice, and no public API is hosted
+> (the service runs locally — `deploy/RUN_WITHOUT_CLOUD.md`). The equity score (NDPI) is an exploratory prioritisation aid with documented
+> limits. Results published before 2026-11-17 (release tag `research-release-2026-11-11`) are **superseded**; see `Docs/PROJECT_STATUS.md`.
 
-| Variant (selected model) | ROC-AUC / PR-AUC, seed 42 | five seeds, mean ± SD |
-|---|---|---|
-| PrimeKG (GCN) | 0.7787 / 0.4919 | 0.7880 ± 0.0118 / 0.5285 ± 0.0334 |
-| PrimeKG + disease profile (Random Forest) | 0.8043 / 0.6041 | 0.8049 ± 0.0020 / 0.6113 ± 0.0078 |
-| Structure-covered (GCN) | 0.7838 / 0.5183 | 0.7847 ± 0.0089 / 0.5390 ± 0.0182 |
-| Structure-covered + disease profile (XGBoost) | 0.8433 / 0.6979 | 0.8433 ± 0.0000 / 0.6979 ± 0.0000 |
+### Headline result — locked holdout, 361 unseen drugs, evaluated once
+| Method | ROC-AUC | Average precision | Popularity-matched AP |
+|---|---|---|---|
+| **`vdm-1.0.0`** (GCN + feature GBM, rank average) | **0.907** [0.899, 0.915] | **0.793** [0.778, 0.808] | **0.656** |
+| Feature GBM alone (component) | 0.880 | 0.759 | 0.648 |
+| GCN alone (component, 5 seeds) | 0.870 | 0.698 | 0.536 |
+| TransE (best of 4 KG-embedding baselines) | 0.825 | 0.703 | 0.591 |
+| Disease popularity (trivial baseline) | 0.679 | 0.329 | 0.187 |
 
-The disease-profile variants add a training-side feature that can act as a popularity signal; the structure-covered set is a test subset; the five seeds share one split; the basis for choosing the "selected model" is not documented here. Compare rows with care.
+Every row uses the **same** candidate pairs. The deployed model beats all four KG-embedding baselines (TransE, DistMult, ComplEx, RotatE) on
+both metrics and both negative sets, all Holm-adjusted p = 0.008. **The GNN alone does not beat the feature model** — its contribution is
+complementary, and largest for drugs with few known gene targets. Under a *disease*-disjoint protocol the ranking changes and this ensemble
+degrades; see `reports/final_audit_20261117/COMPARISON_PUBLISHED_BASELINES.md`.
 
 ## 1. Research problem and motivation
-Drug repurposing proposes new indications for existing drugs. Published link-prediction results on knowledge graphs are often optimistic because the same drugs (and their known indications) appear in training and test data. The realistic question is the **cold-start** one: *for a drug the model has never seen with any indication, can it rank its true indications?* VectorDrugMatch builds and audits a benchmark that asks exactly that, and compares classical fingerprint models, a random-walk embedding and five graph neural networks under identical conditions.
+Drug repurposing proposes new indications for existing drugs. Published link-prediction results on knowledge graphs are often optimistic because the same drugs (and their known indications) appear in training and test data. The realistic question is the **cold-start** one: *for a drug the model has never seen with any indication, can it rank its true indications?* VectorDrugMatch builds and audits a benchmark that asks exactly that, and compares graph neural networks, knowledge-graph embeddings, chemical-similarity models and gradient-boosted graph features under identical conditions - on a holdout that is evaluated only once.
 
 ## 2. Neglected tropical disease focus
 NTDs receive little commercial research interest, so repurposing is attractive, but their labelled indications are few. The project therefore (a) maps the 21 official WHO NTD groupings onto PrimeKG disease nodes with an explicit, audited mapping (22 frozen project groups, 68 benchmark flag nodes, candidate extensions kept separate), (b) reports NTD results as a separate, clearly exploratory subset (82 NTD indication pairs in the benchmark; about 15 positives in the test split), and (c) adds an evidence layer (essential-medicine status, regional medicine availability, disease burden) for prioritisation.
@@ -25,10 +35,12 @@ NTDs receive little commercial research interest, so repurposing is attractive, 
 1. **A drug-disjoint, leakage-audited indication benchmark on PrimeKG**: 7,957 drugs, 17,080 diseases, 9,388 indications. Contraindications and off-label uses are separate relations and are never labels. Negatives are sampled (hard negatives, 5:1) and never include any known drug-disease pair of any relation.
 2. **A structure-covered variant** (pairs whose drug has no usable fingerprint are removed; the held-out positives are unchanged) to measure how much of a result depends on having a chemical structure.
 3. **One frozen split for every model**: Logistic Regression, Naive Bayes, Random Forest, XGBoost, MLP, Node2Vec, GCN, GraphSAGE, GAT, RGCN and HGT read the same saved split and negatives.
-4. **Two classical-baseline variants**: drug-only, and drug plus a leak-free *disease-profile* block built from training indications only.
-5. **Cold-start ablations** including a shuffled-label control that must give ROC-AUC near 0.5, and **explanations** (SHAP for tree models, GNNExplainer for graph models).
-6. **Evidence integration kept separate from the benchmark labels**: Open Targets (with per-provider attribution), WHO Essential Medicines List, HAI price/availability surveys, IHME GBD burden, combined into the transparent NDPI with explicit missing-data handling.
-7. **Provenance and reproducibility**: SHA-256 release manifest, licence audit, pinned code commit, frozen-data hash checks in the Colab notebook, and tests.
+4. **Correctly cross-fitted label-derived features.** Disease-profile features (how many training drugs treat the disease, how similar the candidate is to them) are built from training indications only, but the common *leave-one-out* construction still shifts between training and held-out rows and tree models exploit it (a degree-only model scored ROC-AUC 0.57, **below** raw popularity at 0.65). All baselines and the deployed feature model use drug-grouped **cross-fitting** instead, which removes the shift (0.71). `reports/final_audit_20261117/LEAKAGE_AUDIT.md`.
+5. **A locked-holdout protocol**: model selection by a rule committed in advance, on development folds only; the holdout hashed, committed and evaluated once after freezing, with a timestamped lock recording the single evaluation. Automated leakage audits run before all 161 GPU training runs and pass.
+6. **A same-data comparison with the standard KG-embedding baselines** (TransE, DistMult, ComplEx, RotatE) and with a *disease*-disjoint protocol mirroring the published zero-shot setting, showing that the choice of protocol changes which method wins.
+7. **Cold-start ablations** including a shuffled-label control that must give ROC-AUC near 0.5, and **explanations** (SHAP for tree models; a local relation-family perturbation analysis for the graph models - not GNNExplainer, see `Docs/PROJECT_STATUS.md` section 3).
+8. **Evidence integration kept separate from the benchmark labels**: Open Targets (with per-provider attribution), WHO Essential Medicines List, HAI price/availability surveys, IHME GBD burden, combined into the transparent NDPI with explicit missing-data handling.
+9. **Provenance and reproducibility**: SHA-256 release manifest, licence audit, pinned code commit, frozen-data hash checks in the Colab notebook, and tests.
 
 ## 4. Architecture
 
