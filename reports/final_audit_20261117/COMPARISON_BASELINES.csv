@@ -1,0 +1,49 @@
+protocol,stage,method,family,n_runs,roc_auc,roc_auc_sd,pr_auc_ap,ap_sd,popmatch_ap,precision_at_100,roc_auc_ci_low,roc_auc_ci_high,ap_ci_low,ap_ci_high
+drug_disjoint,dev_cv_val,rankavg[L3_combo+deg_conn_fp_gbm],VectorDrugMatch,15,0.9012417064352184,0.0107921480862359,0.7641000134568388,0.02475567741253,0.6447220334450672,,,,,
+drug_disjoint,dev_cv_val,deg_conn_fp_gbm,VectorDrugMatch,5,0.8651219068455014,0.0129661320421324,0.7331242292574919,0.0249798950054408,0.6331066677541038,,,,,
+drug_disjoint,dev_cv_val,L3_combo,VectorDrugMatch,15,0.8751574513465624,0.0114998494708939,0.6753219606834795,0.0316585571967321,0.521288702366997,,,,,
+drug_disjoint,dev_cv_val,max_tanimoto,VectorDrugMatch,5,0.7921895842788791,0.0078738890738147,0.6649468856755101,0.0206155118248441,0.5986991682696172,,,,,
+drug_disjoint,dev_cv_val,rf_disease_profile,VectorDrugMatch,5,0.8073350907963341,0.0256895208710518,0.6291463101280526,0.0403555323593132,0.5113077989464059,,,,,
+drug_disjoint,dev_cv_val,ComplEx,KG embedding,5,0.778516664837688,0.016009481433287315,0.5757422863038351,0.030293397689753886,0.5237457125414164,,,,,
+drug_disjoint,dev_cv_val,DistMult,KG embedding,5,0.7785431815877338,0.021560888873209373,0.5350634810520801,0.038971774232556385,0.48434089323018004,,,,,
+drug_disjoint,dev_cv_val,RotatE,KG embedding,5,0.8161049428540178,0.019995172470630818,0.6722313029572311,0.04557371966322315,0.5865067432892236,,,,,
+drug_disjoint,dev_cv_val,TransE,KG embedding,5,0.8185012885484797,0.014879583785324476,0.660300932934195,0.03569862109858313,0.5568477288303779,,,,,
+drug_disjoint,holdout_hard,SELECTED(rankavg[L3_combo+deg_conn_fp_gbm]),VectorDrugMatch,1,0.9066211802058404,,0.7930282208727569,,,1.0,0.8986339187592548,0.9146032088809934,0.778036158845204,0.8077108316133322
+drug_disjoint,holdout_hard,gcn_component_per_seed,VectorDrugMatch,5,0.8703386909273194,,0.69759543348267,,,0.9879999999999999,0.8610503768980337,0.8792837693659386,0.6794756040370983,0.7155196188375916
+drug_disjoint,holdout_hard,deg_conn_fp_gbm,VectorDrugMatch,1,0.8797931113700492,,0.7587397849124582,,,1.0,0.8698885897613102,0.890244961997914,0.742616738289348,0.7752450758225239
+drug_disjoint,holdout_hard,rf_disease_profile,VectorDrugMatch,1,0.8345992367811422,,0.6775524710502574,,,1.0,0.8229123909963745,0.8462218629915432,0.6586918291331968,0.6960573351100491
+drug_disjoint,holdout_popmatch,SELECTED(rankavg[L3_combo+deg_conn_fp_gbm]),VectorDrugMatch,1,0.8597641695548288,,0.6559436522032007,,,0.89,0.8493682738724491,0.8701185520076924,0.6345515333935045,0.6767316570195281
+drug_disjoint,holdout_popmatch,gcn_component_per_seed,VectorDrugMatch,5,0.8229583053749824,,0.5355046243086504,,,0.7819999999999999,0.81221743265081,0.8326192857362038,0.513754318191056,0.5582695745253231
+drug_disjoint,holdout_popmatch,deg_conn_fp_gbm,VectorDrugMatch,1,0.8366043631049153,,0.6484249882941631,,,0.91,0.8250948836964276,0.8482496705417779,0.6273079067590109,0.6696318858890425
+drug_disjoint,holdout_popmatch,rf_disease_profile,VectorDrugMatch,1,0.757917872915072,,0.5433618170648402,,,0.96,0.743874349264004,0.771721968081452,0.5214166309218554,0.5643457283013936
+drug_disjoint,holdout_hard,TransE,KG embedding,1,0.8249933673875327,,0.7029392916572144,,,1.0,,,,
+drug_disjoint,holdout_hard,DistMult,KG embedding,1,0.7942424850532008,,0.586305440245985,,,1.0,,,,
+drug_disjoint,holdout_hard,ComplEx,KG embedding,1,0.7800039972182402,,0.5949635084317707,,,1.0,,,,
+drug_disjoint,holdout_hard,RotatE,KG embedding,1,0.8127425723565748,,0.687475177348628,,,1.0,,,,
+drug_disjoint,holdout_popmatch,TransE,KG embedding,1,0.7609026164128714,,0.590755908942195,,,0.97,,,,
+drug_disjoint,holdout_popmatch,DistMult,KG embedding,1,0.7759204803396332,,0.5421337950219011,,,1.0,,,,
+drug_disjoint,holdout_popmatch,ComplEx,KG embedding,1,0.771814126093227,,0.5752968448397959,,,0.98,,,,
+drug_disjoint,holdout_popmatch,RotatE,KG embedding,1,0.7563092098134966,,0.5978533936216952,,,0.96,,,,
+disease_disjoint,disease_test,ComplEx,KG embedding,1,0.8721473761798488,,0.7679872545992306,,,1.0,,,,
+disease_disjoint,disease_test_popmatch,ComplEx,KG embedding,1,0.8607235724084273,,0.7486571867951558,,,1.0,,,,
+disease_disjoint,disease_test,DistMult,KG embedding,1,0.8788364284105566,,0.7670104497589477,,,0.99,,,,
+disease_disjoint,disease_test_popmatch,DistMult,KG embedding,1,0.8768985074015683,,0.7647398683799957,,,0.99,,,,
+disease_disjoint,disease_test,L3_combo,VectorDrugMatch,3,0.9555757457873507,0.004920753827238057,0.7905520306125888,0.014679278291228347,,0.9166666666666666,,,,
+disease_disjoint,disease_test_popmatch,L3_combo,VectorDrugMatch,3,0.9453246248029319,0.007161002326998769,0.7302912808616249,0.02079036780032296,,0.8733333333333334,,,,
+disease_disjoint,disease_test,RotatE,KG embedding,1,0.877680637169591,,0.7919550774710372,,,1.0,,,,
+disease_disjoint,disease_test_popmatch,RotatE,KG embedding,1,0.8588900718658504,,0.7746767499839966,,,1.0,,,,
+disease_disjoint,disease_test,TransE,KG embedding,1,0.9131979279703528,,0.82311115782178,,,1.0,,,,
+disease_disjoint,disease_test_popmatch,TransE,KG embedding,1,0.894093077537315,,0.7935761644210824,,,0.99,,,,
+disease_disjoint,disease_test,connectivity_gbm,feature baseline,1,0.7540478286685367,,0.4032725797236847,,,0.51,,,,
+disease_disjoint,disease_test_popmatch,connectivity_gbm,feature baseline,1,0.7114770377346901,,0.32561992341638885,,,0.41,,,,
+disease_disjoint,disease_test,deg_conn_fp_gbm,feature baseline,1,0.681243729653365,,0.3577672055362901,,,0.5,,,,
+disease_disjoint,disease_test_popmatch,deg_conn_fp_gbm,feature baseline,1,0.6484638930406831,,0.2998532848205561,,,0.44,,,,
+disease_disjoint,disease_test,degree_gbm,feature baseline,1,0.7249314100857887,,0.3540229764012521,,,0.46,,,,
+disease_disjoint,disease_test_popmatch,degree_gbm,feature baseline,1,0.682933907987142,,0.2929357348411066,,,0.39,,,,
+disease_disjoint,disease_test,disease_popularity,feature baseline,1,0.5,,0.16666666666666666,,,0.16,,,,
+disease_disjoint,disease_test_popmatch,disease_popularity,feature baseline,1,0.5,,0.16666666666666666,,,0.21,,,,
+disease_disjoint,disease_test,fingerprint_gbm,feature baseline,1,0.5,,0.16666666666666666,,,0.16,,,,
+disease_disjoint,disease_test_popmatch,fingerprint_gbm,feature baseline,1,0.5,,0.16666666666666666,,,0.21,,,,
+disease_disjoint,disease_test,max_tanimoto,feature baseline,1,0.5,,0.16666666666666666,,,0.16,,,,
+disease_disjoint,disease_test_popmatch,max_tanimoto,feature baseline,1,0.5,,0.16666666666666666,,,0.21,,,,
+disease_disjoint,disease_test,rankavg[L3_combo+deg_conn_fp_gbm],VectorDrugMatch,3,0.8792051418548624,0.004274211193319127,0.6179593404530824,0.008079560613646298,,0.8266666666666667,,,,

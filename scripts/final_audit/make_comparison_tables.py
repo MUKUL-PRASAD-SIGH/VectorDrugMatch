@@ -120,12 +120,33 @@ def main():
                 gcn_test[m.get("seed")] = t
             elif nm == "deg_conn_fp_gbm":
                 gbm_test = t
+    gcn_sets = {}
+    for f in sorted(glob.glob(str(dp / "L3_combo/disease_split/seed*"))):
+        for ek in ("test", "test_popmatch"):
+            gcn_sets.setdefault(ek, []).append(pd.read_csv(Path(f) / f"{ek}_predictions.csv", dtype={"drug_id": str, "disease_id": str}))
+    dis_paired = []
     for m in KGE:
-        f = O / f"kge/{m}/disease_split/seed42/test_predictions.csv"
-        if f.exists():
-            t = pd.read_csv(f)
-            dis_rows.append({"method": m, "seed": 42, "eval_set": "test", **{k: all_metrics(t.label.values, t.probability.values)[k]
-                                                                             for k in ("roc_auc", "pr_auc_ap", "precision_at_100")}})
+        for ek in ("test", "test_popmatch"):
+            f = O / f"kge/{m}/disease_split/seed42/{ek}_predictions.csv"
+            if not f.exists():
+                continue
+            t = pd.read_csv(f, dtype={"drug_id": str, "disease_id": str})
+            dis_rows.append({"method": m, "seed": 42, "eval_set": ek, **{k: all_metrics(t.label.values, t.probability.values)[k]
+                                                                         for k in ("roc_auc", "pr_auc_ap", "precision_at_100")}})
+            if gcn_sets.get(ek):
+                g0 = gcn_sets[ek]
+                for g in g0:
+                    assert (g.drug_id.values == t.drug_id.values).all() and (g.disease_id.values == t.disease_id.values).all() \
+                        and (g.label.values == t.label.values).all(), f"pair mismatch L3_combo vs {m} {ek}"
+                b = hierarchical_paired_bootstrap(t.label.values, np.stack([g.probability.values for g in g0]), t.probability.values[None, :],
+                                                  B=2000, seed=BOOT)
+                b.update({"candidate_set": ek, "model_1": "L3_combo (VectorDrugMatch GCN)", "model_2": m})
+                dis_paired.append(b)
+    if dis_paired:
+        pdf = pd.DataFrame(dis_paired)
+        for c in ("roc_auc_p", "ap_p"):
+            pdf[c + "_holm"] = holm(pdf[c].values)
+        pdf.to_csv(out_dir / "paired_gcn_vs_kge_disease.csv", index=False)
     if gcn_test and gbm_test is not None:
         for sd, t in gcn_test.items():
             assert (t.drug_id.values == gbm_test.drug_id.values).all()

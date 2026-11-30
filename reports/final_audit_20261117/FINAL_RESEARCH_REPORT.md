@@ -60,10 +60,14 @@ degree, connectivity and drug-cross-fitted fingerprint-profile features. **Locke
 ## Comparison against published methods (added 2026-11-18, after the selection was frozen)
 TxGNN itself could not be run (it pins `dgl==0.5.2`, unavailable for Python 3.9+, and every split it supports holds out *diseases*, not drugs), so no
 head-to-head claim against it is made. Instead the standard KG-embedding baselines (TransE, DistMult, ComplEx, RotatE) are trained on identical data
-and splits, and VectorDrugMatch is additionally measured on a disease-disjoint split mirroring the published protocol. Complete so far: on that
-disease-disjoint protocol every disease-profile and chemistry feature is **exactly at chance** (AUC 0.500) because a held-out disease has no known
-drugs, so the deployed GBM component contributes nothing there - VectorDrugMatch is a new-indication-for-a-known-drug system, not a zero-shot-disease
-system. See `COMPARISON_PUBLISHED_BASELINES.md`; the GPU parts are pending.
+and splits, and VectorDrugMatch is additionally measured on a disease-disjoint split mirroring the published protocol. Complete (31 T4 runs, all
+leakage audits pass; `COMPARISON_PUBLISHED_BASELINES.md`):
+* **Locked holdout:** `vdm-1.0.0` beats every KGE baseline (best: TransE AUC 0.825 / AP 0.703) by ΔAUC +0.08 to +0.13 and ΔAP +0.06 to +0.21,
+  hard and popularity-matched, all p_Holm = 0.008; it also wins on all 5 development folds. The **GCN component alone** beats them on AUC but ties
+  them on AP (0.698 vs TransE 0.703), so the top-of-list advantage comes from the ensemble, not from the GNN alone.
+* **Disease-disjoint protocol:** every disease-profile and chemistry feature is exactly at chance (AUC 0.500) because a held-out disease has no known
+  drugs. The GCN has the best AUC (0.956 vs ≤ 0.913, significant) but its AP is statistically tied with the KG embeddings (TransE 0.823 vs 0.791,
+  n.s.). The deployed ensemble falls to AP 0.618 there: VectorDrugMatch is a new-indication-for-a-known-drug system, not a zero-shot-disease system.
 
 ## Why this status and not another
 * Not "generalisation insufficient": the locked drug-disjoint holdout supports good generalisation within PrimeKG.

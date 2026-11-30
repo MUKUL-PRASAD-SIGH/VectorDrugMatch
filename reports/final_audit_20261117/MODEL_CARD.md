@@ -20,13 +20,18 @@
 
 Development CV (5 drug-grouped folds × 3 seeds): validation AP 0.764 ± 0.025, ROC-AUC 0.901 ± 0.011.
 
+**Against standard KG-embedding baselines** (post-hoc, identical pairs; `COMPARISON_PUBLISHED_BASELINES.md`): best KGE on the holdout is TransE
+(AUC 0.825, AP 0.703); `vdm-1.0.0` is ahead on every KGE, both candidate sets and both metrics (p_Holm = 0.008). On a disease-disjoint split
+(the TxGNN-style protocol) this ensemble falls to AP 0.618, below the KG embeddings (0.77-0.82): it is not a zero-shot-disease model.
+
 ## Intended use
 Generating ranked, explainable hypotheses about new indications for drugs that are already in PrimeKG, for review by domain experts, with
 literature and safety checks. Research use only.
 
 ## Out of scope
 Clinical decisions, treatment advice, dosing, patient-level use; claims of efficacy; novel chemical entities without PrimeKG records (expected
-performance is materially lower); diseases without training indications (near-chance ranking); any use of `ranking_score` as a probability.
+performance is materially lower); diseases without training indications (near-chance ranking; measured on a disease-disjoint split: AP 0.618 vs
+0.79 for the GCN component alone and 0.82 for TransE); any use of `ranking_score` as a probability.
 
 ## Known limitations and failure modes
 * **Sampled negatives**: unlabelled pairs, not confirmed non-indications; metrics are relative to the sampling scheme (hard negatives reward
