@@ -305,10 +305,10 @@ the single evaluation (2026-11-17, 21:08–21:17 UTC). The model bundle (57.6 MB
 review of upstream sources.
 
 ## References
-<!-- Numbered by first citation. [1], [3], [10]-[12], [17], [19], [20]-[22] verified against Crossref/arXiv in the 2026-11-10/11 audit; [2], [4]-[9], [13]-[16], [18] added 2026-11-30 and still to be verified (CITATION_AUDIT.md). -->
+<!-- Numbered by first citation. Verification status of every entry, including the three items a registry could not confirm, is in CITATION_AUDIT.md (audits 2026-11-10/11 and 2026-11-30). -->
 [1] P. Chandak, K. Huang, and M. Zitnik, "Building a knowledge graph to enable precision medicine," *Sci. Data*, vol. 10, no. 1, Art. no. 67, 2023, doi: 10.1038/s41597-023-01960-3.
 
-[2] K. Huang *et al.*, "A foundation model for clinician-centered drug repurposing," *Nat. Med.*, vol. 30, pp. 3601-3613, 2024, doi: 10.1038/s41591-024-03233-x.
+[2] K. Huang *et al.*, "A foundation model for clinician-centered drug repurposing," *Nat. Med.*, vol. 30, no. 12, pp. 3601-3613, 2024, doi: 10.1038/s41591-024-03233-x.
 
 [3] D. S. Himmelstein *et al.*, "Systematic integration of biomedical knowledge prioritizes drugs for repurposing," *eLife*, vol. 6, Art. no. e26726, 2017, doi: 10.7554/eLife.26726.
 
@@ -316,7 +316,7 @@ review of upstream sources.
 
 [5] B. Yang, W. Yih, X. He, J. Gao, and L. Deng, "Embedding entities and relations for learning and inference in knowledge bases," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2015, arXiv:1412.6575.
 
-[6] T. Trouillon, J. Welbl, S. Riedel, É. Gaussier, and G. Bouchard, "Complex embeddings for simple link prediction," in *Proc. Int. Conf. Mach. Learn. (ICML)*, 2016, pp. 2071-2080, arXiv:1606.06357.
+[6] T. Trouillon, J. Welbl, S. Riedel, E. Gaussier, and G. Bouchard, "Complex embeddings for simple link prediction," in *Proc. 33rd Int. Conf. Mach. Learn. (ICML)*, PMLR, vol. 48, 2016, pp. 2071-2080.
 
 [7] Z. Sun, Z.-H. Deng, J.-Y. Nie, and J. Tang, "RotatE: Knowledge graph embedding by relational rotation in complex space," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2019, arXiv:1902.10197.
 
