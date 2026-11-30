@@ -10,7 +10,9 @@
 | Dockerfile, minimal-context build, lock file, env template | DONE | `deploy/`, `requirements-serving.lock` |
 | Local container smoke test | DONE for `vectordrugmatch-api:vdm-1.0.0` (2026-11-17 21:38Z): Docker health `healthy`, `/health` ok (FROZEN), 401 without key, `/model-info` reports holdout AUC 0.9066, `/rank` works, 0 identifiers / 0 key occurrences in logs; provisional bundle also tested (unknown-ID reporting, latency) |
 | Full test suite | 59 passed | `python -m pytest -q tests` |
-| Staging deployment | **NOT DONE** - requires your authorisation (gcloud is logged in with a default project; Cloud Run commands prepared, private service only) |
+| Local deployment of the frozen bundle | **DONE** (2026-11-30): `vectordrugmatch-api:vdm-1.0.0` run on `127.0.0.1:8010`; `/health` reports the FROZEN bundle, 401 without a key, `/rank` returns ranked candidates with flags and disclaimer. Zero cost; see `deploy/RUN_WITHOUT_CLOUD.md` |
+| Cloud Run staging | **NOT DONE and not planned** - it needs a billing-enabled GCP project, which the author does not have. It is not required for the research use in the model card; the local run above is the supported deployment. Commands remain below should that change |
+| Public hosting (any provider, including free tiers) | **BLOCKED on licence, not cost** - publishing the bundle is a public release of PrimeKG-derived data while `Docs/LICENCE_AUDIT.md` still records the CC0-over-CC BY-NC question as legally unresolved. Resolve those rows first |
 | Production deployment | Not planned; not appropriate without further validation (see model card) |
 
 ## Build and smoke-test the frozen image

@@ -49,8 +49,11 @@ degree, connectivity and drug-cross-fitted fingerprint-profile features. **Locke
     diseases without training indications; few NTD positives (18 in the holdout). `MODEL_CARD.md`.
 14. **Is the API functional?** Yes: FastAPI `/health`, `/model-info`, `/score`, `/rank`; 9 API tests + 50 others pass; the frozen Docker image runs
     healthy locally (CPU: one drug vs all diseases 2.1 s, one disease vs all drugs 0.44 s).
-15. **Has staging deployment succeeded?** **No. It has not been attempted** - it needs your authorisation for an outward-facing, billed GCP deployment.
-16. **Exact deploy command?** `bash deploy/build_image.sh outputs/final_audit_20261117/bundles/vdm-1.0.0` then the Cloud Run commands in
+15. **Has staging deployment succeeded?** Cloud Run staging was **not attempted and is not planned**: it needs a billing-enabled GCP project,
+    which is not available. It is not required for the stated research use. The frozen bundle was instead **deployed locally** (2026-11-30):
+    the container serves the FROZEN bundle on localhost, refuses unauthenticated requests and returns ranked candidates. Public hosting on any
+    provider, free tiers included, is blocked on the unresolved licence rows in `Docs/LICENCE_AUDIT.md`, not on cost. `deploy/RUN_WITHOUT_CLOUD.md`.
+16. **Exact deploy command?** `bash deploy/build_image.sh outputs/final_audit_20261117/bundles/vdm-1.0.0`, then the local run in `deploy/RUN_WITHOUT_CLOUD.md`; the Cloud Run commands in
     `DEPLOYMENT_READINESS.md` (`gcloud run deploy vdm-api-staging … --no-allow-unauthenticated …`).
 17. **Suitable for research prioritisation; what before clinical use?** Suitable for **research-grade candidate prioritisation with expert review**.
     Before any clinical relevance: prospective/temporal validation on indications approved after the PrimeKG snapshot, evaluation against curated
@@ -72,7 +75,7 @@ leakage audits pass; `COMPARISON_PUBLISHED_BASELINES.md`):
 ## Why this status and not another
 * Not "generalisation insufficient": the locked drug-disjoint holdout supports good generalisation within PrimeKG.
 * Not "validation incomplete": selection, holdout evaluation, statistics, baselines and evidence review are complete and reproducible.
-* Not "ready for production research use": staging has not run; the evidence review found safety-concerning and route-implausible top candidates,
+* Not "ready for production research use": the evidence review found safety-concerning and route-implausible top candidates,
   so the system needs a staged period with expert review before broader research use.
 
 ## Artifact index (`reports/final_audit_20261117/`)
