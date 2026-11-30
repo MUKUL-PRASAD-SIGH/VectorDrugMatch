@@ -20,7 +20,7 @@ p{text-align:justify;margin:3pt 0}
 table{border-collapse:collapse;margin:6pt auto;font-size:8.5pt}
 th,td{border:1px solid #555;padding:2px 6px;vertical-align:top}
 th{background:#eee}
-img{display:block;margin:6pt auto 2pt;max-width:3.6in;max-height:3.4in;height:auto}
+img{display:block;margin:6pt auto 2pt;max-width:6.9in;max-height:3.8in;height:auto}
 code{font-size:8.5pt;background:#f3f3f3;padding:0 2px}
 em{font-style:italic}
 @page{size:Letter;margin:0.75in}

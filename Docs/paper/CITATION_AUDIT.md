@@ -36,3 +36,26 @@ Audit date: 2026-11-10. Method: (a) bibliographic metadata checked against Cross
 
 ## Addendum 2026-11-11 (results section)
 References were renumbered: the WHO page is now [20] (it is first cited after the new results text); [15]-[19] were added. Metadata checked: [17] Brier, [19] Efron and [16] Saito and Rehmsmeier against Crossref (journal, volume, issue, pages, DOI); [15] Lundberg and Lee and [18] Guo et al. against the arXiv API (title, authors; [15] states "To appear in NIPS 2017"). [18] is cited as an arXiv preprint because its venue field was not returned by the API (it was published at ICML 2017; the proceedings entry was not verified here). Claims: [15] SHAP, [17] Brier score, [19] bootstrap and [16] precision-recall plot are method attributions (metadata checked, full texts not re-read); [18] is cited only for the ECE as used there, not for any claim about our models. Not cited, deliberately: the PyTorch Geometric and PyTorch software papers (could not be verified in this session because the arXiv API rate-limited the lookup).
+
+## Update 2026-11-30 — paper rewritten for the final audit (`vdm-1.0.0`)
+The draft was rewritten; the reference list was renumbered by first citation. Mapping of the previously audited entries to the new numbers:
+PrimeKG [1], Hetionet [3], Mondo [10], ECFP [11], WHO NTD page [12], Efron [17], Saito & Rehmsmeier [19], R-GCN [20], Brier [21], Guo [22]
+(audited 2026-11-10/11 as recorded above). Open Targets, RF, XGBoost, node2vec, GraphSAGE, GAT, HGT and SHAP are no longer cited.
+
+**Added and NOT yet verified against Crossref/arXiv** (entered from the authors' knowledge; check title, authors, venue, pages and DOI before
+submission):
+
+| New # | Reference | Claim in the draft |
+|---|---|---|
+| 2 | Huang *et al.*, "A foundation model for clinician-centered drug repurposing," *Nat. Med.* 30:3601-3613, 2024 (TxGNN) | TxGNN uses PrimeKG, targets zero-shot diseases, evaluates by holding out diseases; our reasons for not running it (dependency pin, protocol) are our own observations (`reports/final_audit_20261117/COMPARISON_PUBLISHED_BASELINES.md`) |
+| 4 | Bordes *et al.*, TransE, NIPS 2013 | method attribution |
+| 5 | Yang *et al.*, DistMult, ICLR 2015, arXiv:1412.6575 | method attribution |
+| 6 | Trouillon *et al.*, ComplEx, ICML 2016, arXiv:1606.06357 | method attribution |
+| 7 | Sun *et al.*, RotatE, ICLR 2019, arXiv:1902.10197 | method attribution; self-adversarial negative sampling |
+| 8 | Ali *et al.*, *IEEE TPAMI* 44(12), 2022 | KGE results are sensitive to training choices (used to qualify our untuned KGE baselines) |
+| 9 | Kapoor and Narayanan, *Patterns* 4(9):100804, 2023 | leakage / test reuse cause irreproducible gains in ML-based science |
+| 13 | Morris *et al.*, "Weisfeiler and Leman go neural," AAAI 2019 | GraphConv layer |
+| 14 | Fey and Lenssen, PyTorch Geometric, arXiv:1903.02428 | software attribution |
+| 15 | Ke *et al.*, LightGBM, NIPS 2017 | histogram gradient boosting (scikit-learn's HistGradientBoosting follows it) |
+| 16 | Pedregosa *et al.*, scikit-learn, *JMLR* 12, 2011 | software attribution |
+| 18 | Holm, *Scand. J. Statist.* 6(2):65-70, 1979 | Holm correction |
