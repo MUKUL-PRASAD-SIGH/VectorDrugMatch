@@ -1,6 +1,26 @@
-# Project status after the Colab run (single source of truth, 2026-11-11)
+# Project status
 
-This file reconciles the repository with the completed Colab work. Where an older document says "pending", "not yet run" or names an older pin, **this file wins**.
+> **Current status (2026-11-30): superseded by the final audit.** The work described in sections 1-7 below is the **2026-11-11 phase**. It was
+> followed by a full re-run under a stricter protocol, and its results are **no longer the project's results**. Where this file and the final
+> audit disagree, **the final audit wins**.
+>
+> | Question | Current answer | Where |
+> |---|---|---|
+> | What is the model? | `vdm-1.0.0` = rank average of a 4-layer GCN (5 seeds) and a cross-fitted feature GBM | `reports/final_audit_20261117/FROZEN_SELECTION.json` |
+> | What is the headline result? | Locked 361-drug holdout, evaluated once: ROC-AUC 0.907 [0.899, 0.915], AP 0.793 [0.778, 0.808] | `reports/final_audit_20261117/FINAL_METRICS.csv` |
+> | Why are the 2026-11-11 numbers superseded? | They come from a split examined by many experiments, and from leave-one-out label features that create a train/test shift tree models exploit | `reports/final_audit_20261117/LEAKAGE_AUDIT.md` |
+> | Is there a deployed API? | Yes, locally: the frozen bundle runs in Docker on localhost (cloud staging dropped, no billing) | `deploy/RUN_WITHOUT_CLOUD.md` |
+> | Comparison with published methods? | Done: beats TransE / DistMult / ComplEx / RotatE on identical data (all p_Holm = 0.008); TxGNN could not be run | `reports/final_audit_20261117/COMPARISON_PUBLISHED_BASELINES.md` |
+> | Where is the paper? | Rewritten from the final audit, numbers checked against the result files by `scripts/check_paper.py` | `Docs/paper/PAPER_DRAFT_IEEE.md` |
+> | Code of record | branch `exp/final-audit-20261117` | `reports/final_audit_20261117/EXPERIMENT_MANIFEST.json` |
+>
+> Sections 1-7 are kept unchanged as the record of that phase. Section 3 in particular (the GCN stabilisation and the other mid-run fixes) still
+> applies to the code and is worth reading. **Do not quote section 2's results table**: it is superseded.
+
+## The 2026-11-11 phase (historical record)
+
+This file reconciled the repository with the Colab work completed on 2026-11-11. Where an **older** document says "pending", "not yet run" or
+names an older pin, this file wins over that document - but the final audit above wins over this file.
 Sources: `Docs/COLAB_RESEARCH_VALIDATION_LOG.md` (project owner's log), `Docs/FINAL_PROJECT_HANDOFF_20261111.md`, `Docs/paper/RESULTS_AND_VALIDATION_ADDENDUM_20261111.md`, `reports/research_validation_20261111/`, the saved executed notebook and the code commits. Facts that exist only in the owner's log or in Drive are marked *(owner-reported)*: they were not re-checked here.
 
 ## 1. What is done
@@ -33,8 +53,12 @@ The notebook was pinned to `b86df0d`. During the run the following fixes were ap
 * The exact commit state under which each individual model finished training is **not recorded in the repository**. Per-session environment records (`run_environment_*.json`, `pip_freeze_*.txt`, `pipeline_log.jsonl`) are on Drive in `VDM_Outputs/outputs/` *(owner-reported)*; check their `commit` and dirty flags before claiming that every model came from a single commit.
 * Pin for any re-run: `1c85d98a356d62d232aa8f8e3acf5ac497c2532a`. The `b86df0d` pin in older copies would reproduce the **old** GCN.
 
-## 4. Not done / not claimed
+## 4. Not done / not claimed *(as of 2026-11-11; see the banner for what has since changed)*
 No clinical validation or efficacy claim; no deployed API, `/predict` endpoint, web interface or hosting (log section 13: a verified end-to-end inference path exists only as the private GCN inference package); no model-versus-model superiority claim; the NDPI-weighted candidate ranking over unseen pairs is not implemented; licence questions in `Docs/LICENCE_AUDIT.md` are open, so the private Drive bundles and pair-level derived tables must not be published.
+
+**Changed since:** a checksummed inference service now exists and runs locally (`deploy/RUN_WITHOUT_CLOUD.md`), and a same-data comparison with
+the standard KG-embedding baselines is complete. **Unchanged:** no clinical validation, no efficacy claim, no public hosting - the licence
+questions in `Docs/LICENCE_AUDIT.md` are still open and still block any public release of bundles or pair-level tables.
 
 ## 5. Model size
 Parameter counts reported in the owner's Colab session *(owner-reported; counted from initialised models before the GCN fix, on the configuration of that session)*: GCN 1,155,649; GraphSAGE 1,155,649; GAT 1,109,569; RGCN 242,561; HGT 298,023. All five are graph neural networks, about 0.2 to 1.2 million parameters each; they are not language models. The count is not a statement about accuracy.
@@ -49,10 +73,12 @@ Parameter counts reported in the owner's Colab session *(owner-reported; counted
 ## 7. Where things are
 | what | where |
 |---|---|
-| Results report, tables, six figures | `reports/research_validation_20261111/` (figures 01 and 05 defective, see section 6) |
-| Paper draft with results, figures 1-11, references [1]-[20] | `Docs/paper/PAPER_DRAFT_IEEE.md` (review PDF: `python scripts/render_paper.py`; checks: `python scripts/check_paper.py`) |
+| **Final audit: reports, tables, figures, audits (current)** | **`reports/final_audit_20261117/`** |
+| 2026-11-11 results report, tables, six figures (superseded) | `reports/research_validation_20261111/` (figures 01 and 05 defective, see section 6) |
+| Paper draft (rewritten 2026-11-30 from the final audit) | `Docs/paper/PAPER_DRAFT_IEEE.md` (review PDF: `python scripts/render_paper.py`; checks: `python scripts/check_paper.py`) |
 | Dated results addendum, handoff | `Docs/paper/RESULTS_AND_VALIDATION_ADDENDUM_20261111.md`, `Docs/FINAL_PROJECT_HANDOFF_20261111.md` |
 | Owner's Colab log (redacted copy) | `Docs/COLAB_RESEARCH_VALIDATION_LOG.md` |
 | Private bundles (not in GitHub) | Drive: `VDM_Outputs/releases/` (computational snapshot, GCN inference release, full model release and ZIP), `VDM_Outputs/external_validation/` |
-| Release tag | `research-release-2026-11-11` (points at merge `9909bf0` on `main`) |
+| Release tag of this phase | `research-release-2026-11-11` (points at merge `9909bf0` on `main`) |
+| Current working branch | `exp/final-audit-20261117` (not yet merged to `main`) |
 | How to re-run | `Docs/COLAB_BEGINNER_HANDBOOK.md`, `Docs/GOOGLE_DRIVE_UPLOAD_GUIDE.md` |

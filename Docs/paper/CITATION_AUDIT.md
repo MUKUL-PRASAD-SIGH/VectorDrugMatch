@@ -36,3 +36,49 @@ Audit date: 2026-11-10. Method: (a) bibliographic metadata checked against Cross
 
 ## Addendum 2026-11-11 (results section)
 References were renumbered: the WHO page is now [20] (it is first cited after the new results text); [15]-[19] were added. Metadata checked: [17] Brier, [19] Efron and [16] Saito and Rehmsmeier against Crossref (journal, volume, issue, pages, DOI); [15] Lundberg and Lee and [18] Guo et al. against the arXiv API (title, authors; [15] states "To appear in NIPS 2017"). [18] is cited as an arXiv preprint because its venue field was not returned by the API (it was published at ICML 2017; the proceedings entry was not verified here). Claims: [15] SHAP, [17] Brier score, [19] bootstrap and [16] precision-recall plot are method attributions (metadata checked, full texts not re-read); [18] is cited only for the ECE as used there, not for any claim about our models. Not cited, deliberately: the PyTorch Geometric and PyTorch software papers (could not be verified in this session because the arXiv API rate-limited the lookup).
+
+## Update 2026-11-30 — paper rewritten for the final audit (`vdm-1.0.0`)
+The draft was rewritten and the reference list renumbered by first citation. Previously audited entries keep their earlier verification and
+map to the new numbers: PrimeKG [1], Hetionet [3], Mondo [10], ECFP [11], WHO NTD page [12], Efron [17], Saito & Rehmsmeier [19], R-GCN [20],
+Brier [21], Guo [22]. Open Targets, RF, XGBoost, node2vec, GraphSAGE, GAT, HGT and SHAP are no longer cited and their entries were removed.
+
+Twelve entries were added. Method: Crossref REST API by DOI where one exists, the arXiv API by identifier, and otherwise the publisher's own
+proceedings index. Queries were made 2026-11-30 with a generic client string. Results below are what the registry returned, field by field.
+
+### Verified against Crossref by DOI — exact match on title, venue, volume, issue, pages, year and author list
+| # | Entry as cited | Registry returned |
+|---|---|---|
+| 2 | Huang *et al.*, *Nat. Med.*, vol. 30, no. 12, pp. 3601-3613, 2024, doi: 10.1038/s41591-024-03233-x | "A foundation model for clinician-centered drug repurposing", Nature Medicine 30(12):3601-3613, 2024; 10 authors, first four Huang, Chandak, Wang, Havaldar |
+| 8 | Ali *et al.*, *IEEE TPAMI*, vol. 44, no. 12, pp. 8825-8845, 2022 | "Bringing Light Into the Dark: A Large-Scale Evaluation of Knowledge Graph Embedding Models Under a Unified Framework", IEEE TPAMI 44(12):8825-8845, 2022; 9 authors |
+| 9 | Kapoor and Narayanan, *Patterns*, vol. 4, no. 9, Art. no. 100804, 2023 | "Leakage and the reproducibility crisis in machine-learning-based science", Patterns 4(9):100804, 2023; 2 authors |
+| 13 | Morris *et al.*, AAAI 2019, vol. 33, pp. 4602-4609 | "Weisfeiler and Leman Go Neural: Higher-Order Graph Neural Networks", Proc. AAAI Conf. Artif. Intell. 33(01):4602-4609, 2019; 7 authors |
+
+**Correction made:** entry [2] previously omitted the issue number; `no. 12` was added.
+
+### Verified against the arXiv API by identifier — title and author list match; the venue claim rests on the authors' own comment field
+| # | Entry as cited | arXiv returned |
+|---|---|---|
+| 5 | Yang *et al.*, DistMult, ICLR 2015, arXiv:1412.6575 | "Embedding Entities and Relations for Learning and Inference in Knowledge Bases"; Yang, Yih, He, Gao, Deng; submitted 2014-12-20. Comment does not name ICLR, so the **venue is not registry-confirmed** (widely cited as ICLR 2015) |
+| 6 | Trouillon *et al.*, ComplEx, ICML 2016 | "Complex Embeddings for Simple Link Prediction"; 5 authors; comment "accepted at ICML 2016" |
+| 7 | Sun *et al.*, RotatE, ICLR 2019, arXiv:1902.10197 | "RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space"; Sun, Deng, Nie, Tang; comment "Accepted to ICLR 2019" |
+| 14 | Fey and Lenssen, PyTorch Geometric, arXiv:1903.02428 | "Fast Graph Representation Learning with PyTorch Geometric"; 2 authors; comment "ICLR 2019 (RLGM Workshop)" |
+
+### Verified at the publisher's own proceedings index (not registered in Crossref)
+| # | Entry as cited | Source checked |
+|---|---|---|
+| 6 | ComplEx, pp. 2071-2080 | PMLR vol. 48 index lists "Complex Embeddings for Simple Link Prediction", PMLR 48:2071-2080. Pages confirmed; the entry now cites PMLR vol. 48 rather than arXiv |
+| 16 | Pedregosa *et al.*, scikit-learn, *JMLR* 12, pp. 2825-2830, 2011 | JMLR volume 12 index: "Scikit-learn: Machine Learning in Python", (85):2825-2830, 2011. **Exact match** |
+| 4 | Bordes *et al.*, TransE, NIPS 2013, pp. 2787-2795 | papers.nips.cc 2013 index lists "Translating Embeddings for Modeling Multi-relational Data". Title, venue and year confirmed; **page range NOT confirmed** (the site publishes no pagination) |
+| 15 | Ke *et al.*, LightGBM, NIPS 2017, pp. 3146-3154 | papers.nips.cc 2017 index lists "LightGBM: A Highly Efficient Gradient Boosting Decision Tree". Title, venue and year confirmed; **page range NOT confirmed** |
+
+### Not confirmable by any registry queried
+| # | Entry as cited | What was tried |
+|---|---|---|
+| 17 | Holm, *Scand. J. Statist.*, vol. 6, no. 2, pp. 65-70, 1979 | Crossref by title and by container title + author + 1978-1981 window returned only unrelated records. The journal's pre-1998 archive is not registered in Crossref. **Verify against JSTOR or the print volume before submission** |
+
+### Outstanding before submission
+1. Confirm the NIPS page ranges for [4] and [15] against the printed proceedings, or drop the page numbers (IEEE permits citing the
+   proceedings without pagination).
+2. Confirm [17] Holm 1979 against JSTOR or print.
+3. Confirm the ICLR 2015 venue for [5] DistMult against the ICLR 2015 programme.
+4. Nothing else is outstanding: every other new entry matched a registry field by field.
